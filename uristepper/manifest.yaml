@@ -1,0 +1,49 @@
+id: uristepper
+version: 1
+scheme: stepper
+description: Stepper motor URI pack (mock + rpi-gpio-step-dir drivers).
+uri_patterns:
+  - pattern: stepper://{device}/axis/{axis}/query/status
+    kind: query
+    operation: stepper.status
+    side_effects: false
+    approval: not_required
+  - pattern: stepper://{device}/axis/{axis}/command/enable
+    kind: command
+    operation: stepper.enable
+    side_effects: true
+    approval: required
+  - pattern: stepper://{device}/axis/{axis}/command/disable
+    kind: command
+    operation: stepper.disable
+    side_effects: true
+    approval: required
+  - pattern: stepper://{device}/axis/{axis}/command/stop
+    kind: command
+    operation: stepper.stop
+    side_effects: true
+    approval: required
+  - pattern: stepper://{device}/axis/{axis}/command/home
+    kind: command
+    operation: stepper.home
+    side_effects: true
+    approval: required
+  - pattern: stepper://{device}/axis/{axis}/command/move-relative
+    kind: command
+    operation: stepper.move_relative
+    side_effects: true
+    approval: required
+  - pattern: stepper://{device}/axis/{axis}/command/move-absolute
+    kind: command
+    operation: stepper.move_absolute
+    side_effects: true
+    approval: required
+handlers:
+  python:
+    stepper.status: python://uristepper.handlers:status
+    stepper.enable: python://uristepper.handlers:enable
+    stepper.disable: python://uristepper.handlers:disable
+    stepper.stop: python://uristepper.handlers:stop
+    stepper.home: python://uristepper.handlers:home
+    stepper.move_relative: python://uristepper.handlers:move_relative
+    stepper.move_absolute: python://uristepper.handlers:move_absolute
